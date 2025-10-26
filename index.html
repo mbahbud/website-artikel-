@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVoice - Jurnal Lingkungan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #fafafa;
+        }
+
+        header {
+            background: #2d6a4f;
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            border-bottom: 3px solid #52b788;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .article-header {
+            margin: 3rem 0 2rem 0;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .article-meta {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            color: #2d6a4f;
+            margin: 1rem 0;
+            line-height: 1.3;
+        }
+
+        .article-subtitle {
+            font-size: 1.3rem;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 1.5rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e0e0e0;
+        }
+
+        .article-body {
+            font-size: 1.1rem;
+            text-align: justify;
+            margin: 2rem 0;
+        }
+
+        .article-body h2 {
+            font-size: 1.8rem;
+            color: #2d6a4f;
+            margin: 2.5rem 0 1rem 0;
+            border-left: 4px solid #52b788;
+            padding-left: 1rem;
+        }
+
+        .article-body h3 {
+            font-size: 1.4rem;
+            color: #40916c;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .article-body p {
+            margin-bottom: 1.5rem;
+            text-indent: 2rem;
+        }
+
+        .article-body p:first-of-type::first-letter {
+            font-size: 3.5rem;
+            font-weight: bold;
+            float: left;
+            line-height: 0.8;
+            margin: 0.1rem 0.1rem 0 0;
+            color: #2d6a4f;
+        }
+
+        .pullquote {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #2d6a4f;
+            border-left: 4px solid #52b788;
+            padding-left: 2rem;
+            margin: 2rem 0;
+            line-height: 1.6;
+        }
+
+        .footnote {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 3rem;
+            padding-top: 1rem;
+        }
+
+        .references {
+            background: #f8f9fa;
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 5px;
+        }
+
+        .references h3 {
+            font-size: 1.3rem;
+            color: #2d6a4f;
+            margin-bottom: 1rem;
+        }
+
+        .references ol {
+            margin-left: 1.5rem;
+        }
+
+        .references li {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .article-divider {
+            text-align: center;
+            margin: 4rem 0;
+            color: #52b788;
+            font-size: 1.5rem;
+        }
+
+        .main-article-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 1rem 0 0.5rem 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .inline-image {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem auto 0.5rem auto;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            background: #2d6a4f;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .nav-articles {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .nav-articles a {
+            color: #2d6a4f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-articles a:hover {
+            color: #52b788;
+        }
+
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+
+            .article-body {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .main-article-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌱 EcoVoice Journal</h1>
+            <p class="tagline">Jurnal Ilmiah Populer Lingkungan dan Keberlanjutan</p>
+        </div>
+    </header>
+
+    <main>
+        <article class="container">
+            <div class="article-header">
+                <div class="article-meta">
+                    Edisi Oktober 2025 | Volume 3 | Nomor 10
+                </div>
+                <h1 class="article-title">Krisis Sampah Plastik di Indonesia: Tantangan dan Solusi Berkelanjutan</h1>
+                <p class="article-subtitle">Mengurai Benang Kusut Permasalahan Sampah Plastik dari Hulu ke Hilir</p>
+                
+                <div class="author-info">
+                    <img src="https://2.bp.blogspot.com/-H9fGS9LpINY/VNXvp-IwxTI/AAAAAAAAFNk/FRIwAE74Xlk/s1600/Sampah.jpg" alt="Foto Muhammad Rafi Budi Purnama" class="author-img">
+                    <div>
+                        <span style="font-weight: bold; color: #2c3e50;">Oleh: Muhammad Rafi Budi Purnama, NRP 5025221307</span><br>
+                        <span style="font-size: 0.9rem; color: #7f8c8d;">📅 22 Oktober 2025 | ⏱️ 12 menit baca</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <figure>
+                <img src="https://images.bisnis.com/photos/2023/02/22/188101/antarafoto-timbulan-sampah-di-indonesia-210223-hpp-5.jpg" alt="Sampah plastik di pantai Indonesia" class="main-article-image">
+                <figcaption class="image-caption">Sampah plastik di salah satu pantai di Indonesia. (Foto: Unsplash)</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <p>
+                    Indonesia menghadapi permasalahan serius terkait sampah plastik yang kian mengkhawatirkan. Sebagai negara kepulauan terbesar di dunia dengan garis pantai mencapai 99.093 kilometer, Indonesia tercatat sebagai penyumbang sampah plastik laut kedua terbesar di dunia setelah Tiongkok. Data dari Kementerian Lingkungan Hidup dan Kehutanan menunjukkan bahwa produksi sampah plastik nasional mencapai 67,8 juta ton per tahun, dengan hanya 10 persen yang berhasil didaur ulang.
+                </p>
+
+                <p>
+                    Permasalahan ini bukan sekadar isu lingkungan semata, melainkan telah menjadi ancaman serius bagi kesehatan masyarakat, ekonomi, dan keberlanjutan ekosistem laut. Plastik yang mencemari lautan tidak hanya membunuh biota laut, tetapi juga masuk ke dalam rantai makanan manusia melalui konsumsi seafood. Mikroplastik telah ditemukan dalam tubuh ikan, garam laut, bahkan air minum kemasan yang kita konsumsi setiap hari.
+                </p>
+
+                <h2>Akar Permasalahan Sampah Plastik</h2>
+
+                <p>
+                    Kompleksitas permasalahan sampah plastik di Indonesia tidak dapat dilepaskan dari berbagai faktor struktural dan kultural. Pertama, infrastruktur pengelolaan sampah yang belum memadai menjadi kendala utama. Banyak daerah, terutama di wilayah pesisir dan pedesaan, tidak memiliki sistem pengolahan sampah yang efektif. Tempat Pembuangan Akhir (TPA) yang ada umumnya masih menggunakan sistem open dumping yang rentan mencemari lingkungan.
+                </p>
+
+                <p>
+                    Kedua, rendahnya kesadaran masyarakat terhadap bahaya sampah plastik masih menjadi tantangan besar. Kebiasaan membuang sampah sembarangan, terutama di sungai dan laut, telah mengakar dalam perilaku sebagian masyarakat. Hal ini diperparah dengan kurangnya edukasi mengenai pentingnya pemilahan sampah dari sumber dan konsep reduce, reuse, recycle yang belum sepenuhnya dipahami oleh masyarakat luas.
+                </p>
+
+                <div class="pullquote">
+                    "Setiap menit, setara dengan satu truk sampah plastik dibuang ke lautan dunia. Indonesia berkontribusi signifikan terhadap angka mengkhawatirkan ini."
+                </div>
+
+                <p>
+                    Ketiga, model ekonomi linear yang masih dominan dalam industri menjadi pangkal permasalahan. Produsen terus memproduksi kemasan plastik sekali pakai tanpa mempertimbangkan dampak jangka panjang terhadap lingkungan. Sistem Extended Producer Responsibility (EPR) yang mewajibkan produsen bertanggung jawab atas siklus hidup produknya masih belum terimplementasi secara optimal di Indonesia.
+                </p>
+
+                <h2>Dampak Ekologis dan Ekonomis</h2>
+
+                <p>
+                    Dampak sampah plastik terhadap ekosistem laut sangatlah mengkhawatirkan. Penelitian dari Ocean Conservancy menunjukkan bahwa lebih dari satu juta burung laut dan 100.000 mamalia laut mati setiap tahunnya akibat terbelit atau memakan sampah plastik. Terumbu karang, yang merupakan rumah bagi 25 persen spesies laut dunia, juga terancam oleh pencemaran plastik yang menghambat pertumbuhan dan reproduksinya.
+                </p>
+
+                <p>
+                    Dari sisi ekonomi, kerugian yang ditimbulkan oleh sampah plastik mencapai triliunan rupiah setiap tahunnya. Sektor pariwisata bahari mengalami penurunan pendapatan akibat pantai yang dipenuhi sampah plastik. Nelayan kehilangan penghasilan karena berkurangnya populasi ikan dan rusaknya alat tangkap yang tersangkut sampah. Biaya pembersihan pantai dan laut juga membebani anggaran pemerintah daerah.
+                </p>
+
+                <figure style="margin: 2.5rem 0;">
+                    <img src="https://images.unsplash.com/photo-1628177341804-060431cf3d6a?auto=format&fit=crop&w=800&h=400&q=80" alt="Proses pemilahan sampah plastik untuk daur ulang" class="inline-image">
+                    <figcaption class="image-caption">Pemilahan sampah untuk daur ulang adalah langkah awal ekonomi sirkular. (Foto: Unsplash)</figcaption>
+                </figure>
+
+                <h2>Solusi Komprehensif: Pendekatan Multi-Pihak</h2>
+
+                <h3>Peran Pemerintah dan Kebijakan</h3>
+
+                <p>
+                    Pemerintah perlu mengambil langkah tegas melalui regulasi yang mengikat. Implementasi kebijakan pelarangan plastik sekali pakai harus diperluas ke seluruh daerah dengan pengawasan yang ketat. Pemberian insentif bagi industri yang menggunakan bahan kemasan ramah lingkungan dapat mendorong transformasi menuju ekonomi sirkular. Selain itu, investasi besar-besaran dalam infrastruktur pengelolaan sampah modern, termasuk teknologi waste-to-energy, perlu segera direalisasikan.
+                </p>
+
+                <p>
+                    Sistem EPR harus diterapkan secara konsisten, di mana produsen diwajibkan untuk mengumpulkan dan mendaur ulang produk mereka setelah masa pakai. Jepang dan Korea Selatan telah berhasil mengurangi sampah plastik hingga 60 persen melalui implementasi EPR yang ketat. Indonesia dapat belajar dari model ini dan menyesuaikannya dengan konteks lokal.
+                </p>
+
+                <h3>Inovasi Teknologi dan Ekonomi Sirkular</h3>
+
+                <p>
+                    Teknologi menjadi kunci dalam mengatasi permasalahan sampah plastik. Pengembangan plastik biodegradable dari bahan alami seperti singkong, rumput laut, dan limbah pertanian telah menunjukkan hasil yang menjanjikan. Beberapa startup lokal telah berhasil menciptakan kemasan ramah lingkungan yang dapat terurai dalam waktu singkat tanpa meninggalkan residu berbahaya.
+                </p>
+
+                <p>
+                    Konsep ekonomi sirkular perlu diadopsi secara masif. Dalam model ini, sampah plastik tidak lagi dipandang sebagai limbah, melainkan sebagai sumber daya yang memiliki nilai ekonomi. Bank sampah dan komunitas daur ulang lokal perlu diberdayakan dan didukung dengan teknologi digital untuk meningkatkan efisiensi. Platform aplikasi mobile yang menghubungkan penghasil sampah dengan pengepul dan industri daur ulang dapat menciptakan ekosistem yang berkelanjutan.
+                </p>
+
+                <h3>Peran Masyarakat dan Perubahan Perilaku</h3>
+
+                <p>
+                    Perubahan signifikan tidak akan terjadi tanpa partisipasi aktif masyarakat. Kampanye edukasi yang masif dan berkelanjutan perlu dilakukan di semua tingkatan, mulai dari sekolah dasar hingga perguruan tinggi. Gerakan zero waste lifestyle yang mempromosikan penggunaan tas belanja kain, botol minum isi ulang, dan sedotan stainless steel harus terus digaungkan.
+                </p>
+
+                <p>
+                    Komunitas lokal memiliki peran vital dalam mengubah perilaku. Program kampung hijau atau beach clean-up yang melibatkan warga secara langsung terbukti efektif dalam meningkatkan kesadaran dan tanggung jawab lingkungan. Media sosial dapat dimanfaatkan untuk menyebarkan informasi dan menginspirasi lebih banyak orang untuk bergabung dalam gerakan anti-plastik.
+                </p>
+
+                <div class="pullquote">
+                    "Perubahan dimulai dari diri sendiri. Ketika jutaan orang mengubah kebiasaan kecil mereka, dampaknya akan sangat besar bagi planet kita."
+                </div>
+
+                <h2>Studi Kasus: Keberhasilan Beberapa Daerah</h2>
+
+                <p>
+                    Beberapa daerah di Indonesia telah menunjukkan keberhasilan dalam mengurangi sampah plastik. Kabupaten Bangli, Bali, berhasil mengurangi sampah plastik hingga 70 persen melalui program pembatasan plastik sekali pakai dan pemberdayaan bank sampah. Kota Balikpapan menerapkan sistem retribusi plastik yang mendorong masyarakat membawa tas belanja sendiri. Sementara itu, Kabupaten Gresik mengembangkan industri daur ulang plastik yang menyerap ribuan tenaga kerja dan mengolah puluhan ton sampah plastik setiap harinya.
+                </p>
+
+                <p>
+                    Keberhasilan daerah-daerah ini membuktikan bahwa dengan komitmen kuat dari pemerintah lokal, partisipasi masyarakat, dan dukungan teknologi, permasalahan sampah plastik dapat diatasi. Model-model ini perlu direplikasi dan disesuaikan di daerah lain dengan mempertimbangkan kondisi sosial, ekonomi, dan budaya setempat.
+                </p>
+
+                <h2>Kesimpulan dan Rekomendasi</h2>
+
+                <p>
+                    Krisis sampah plastik di Indonesia adalah permasalahan kompleks yang memerlukan solusi holistik dan partisipasi semua pihak. Tidak ada satu solusi tunggal yang dapat menyelesaikan masalah ini, melainkan diperlukan kombinasi kebijakan pemerintah yang tegas, inovasi teknologi, transformasi industri menuju ekonomi sirkular, dan perubahan perilaku masyarakat.
+                </p>
+
+                <p>
+                    Waktu terus berjalan dan kerusakan lingkungan semakin parah. Namun, masih ada harapan jika kita semua bergerak bersama. Setiap individu memiliki peran penting dalam gerakan ini, dimulai dari keputusan sederhana seperti membawa tas belanja sendiri, menolak sedotan plastik, atau memilah sampah di rumah. Ketika aksi individual ini dikalikan dengan jutaan orang, dampaknya akan sangat signifikan.
+                </t>
+                </p>
+
+                <p>
+                    Indonesia memiliki potensi besar untuk menjadi pemimpin regional dalam pengelolaan sampah plastik. Dengan kekayaan inovasi lokal, komitmen politik yang kuat, dan partisipasi masyarakat yang semakin tinggi, mimpi Indonesia bebas sampah plastik bukanlah hal yang mustahil. Namun, ini memerlukan kerja keras, konsistensi, dan kesabaran dari semua pihak. Mari kita mulai hari ini, sebelum terlambat.
+                </p>
+                
+</div>
+
+            <div class="references">
+                <h3>Referensi</h3>
+                <ol>
+                    <li>Kementerian Lingkungan Hidup dan Kehutanan. (2024). <em>Statistik Pengelolaan Sampah Indonesia 2024</em>. Jakarta: KLHK.</li>
+                    <li>Jambeck, J.R., et al. (2015). Plastic waste inputs from land into the ocean. <em>Science, 347</em>(6223), 768-771.</li>
+                    <li>Ocean Conservancy. (2023). <em>Stemming the Tide: Land-based strategies for a plastic-free ocean</em>. Washington DC.</li>
+                    <li>Ellen MacArthur Foundation. (2024). <em>The New Plastics Economy: Rethinking the future of plastics</em>. UK.</li>
+                    <li>Rochman, C.M., et al. (2015). Anthropogenic debris in seafood: Plastic debris and fibers from textiles in fish and bivalves sold for human consumption. <em>Scientific Reports, 5</em>, 14340.</li>
+                    <li>Badan Pusat Statistik. (2024). <em>Statistik Lingkungan Hidup Indonesia 2024</em>. Jakarta: BPS.</li>
+                </ol>
+            </div>
+
+            <div class="article-divider">❋ ❋ ❋</div>
+
+            <div class="nav-articles">
+                <div>← Artikel Sebelumnya: <a href="#">Urban Farming dan Ketahanan Pangan Kota</a></div>
+                <div>Artikel Selanjutnya: <a href="#">Konservasi Hutan Mangrove →</a></div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 EcoVoice Journal</p>
+            
+</div>
+    </footer>
+</body>
+</html>
